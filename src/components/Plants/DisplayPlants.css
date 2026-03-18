@@ -37,11 +37,12 @@ li {
   padding: 20px;
   width: 160px;
   gap: 10px;
-  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  
 }
 
+/*This incrases the picture size*/
 li span:first-child {
-  font-size: 48px;
+  font-size: 60px;
 }
 
 button {
@@ -54,8 +55,9 @@ button {
 }
 
 button:hover {
-  background-color: #f5b865;
+  background-color: #faddb8;
 }
+
 
 .cart-item {
   display: flex;
@@ -64,4 +66,24 @@ button:hover {
   justify-content: space-between;
   width: 100%;
   gap: 12px;
+}
+
+/* this flex handles the elements inside each of the pill in cart */
+.cart-item span:nth-child(2) {
+  flex: 1;
+}
+
+/* this is css for the search bar*/
+input {
+  margin: 0 24px;
+  padding: 12px 16px;
+  width: 90%;
+  border: none;
+  border-radius: 24px;
+  background-color: white;
+  font-size: 16px;
+}
+
+input:focus {
+  box-shadow: 0px 2px 12px rgba(0,0,0,0.2);
 }

@@ -2,10 +2,15 @@ import "./DisplayPlants.css"
 import AddToCart from "./AddToCart"
 
 
-function DisplayPlants ({plants, addPlant}){
+function DisplayPlants ({plants, addPlant, search, setSearch}){
     return(
         <div>
             <h1>Proper Plants Store</h1>
+            <input
+            type="text"
+            placeholder="Search for plants..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}/>
         <ul>
             {plants.map(plant => (
                 <li key={plant.id}>

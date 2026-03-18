@@ -8,7 +8,15 @@ import DisplayPlants from "./components/Plants/DisplayPlants"
 
 function App(){
   const[cart, setCart]= useState([])
+  //this is extra work from me learning how to create a search bar
+  const[search, setSearch] = useState("")
+
+  const filteredPlants = PLANTS.filter(plant=>
+    plant.name.toLowerCase().includes(search.toLowerCase())
+  )
+
   
+
   const addPlant = (plant) => {
     const existingPlant = cart.find (item=> item.id === plant.id)
       if(existingPlant) {
@@ -51,8 +59,11 @@ function App(){
     <div className="app-layout">
     <div className="plants-section">
       <DisplayPlants 
-      plants={PLANTS}
-      addPlant={addPlant}/>
+      plants={filteredPlants}
+      addPlant={addPlant}
+      search={search}
+      setSearch={setSearch}
+      />
     </div>  
     <div className="cart-section">
       <CartList

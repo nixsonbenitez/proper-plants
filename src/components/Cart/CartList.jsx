@@ -1,4 +1,3 @@
-import "./CartList.css"
 import CartListItem from "./CartListItem"
 
 function CartList ({cart, cartChange, removePlant}){
@@ -12,6 +11,9 @@ function CartList ({cart, cartChange, removePlant}){
                 </li>
             ))}
         </ul>
+        {cart.length > 0 && (
+        <button className="checkout-btn">Checkout</button>
+        )}
         </div>
     )
 }
